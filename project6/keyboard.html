@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: black; color: beige;">
+    <div id="insert">
+        <div style="text-align: center;">Press any key and see the magic</div>
+    </div>
+    
+</body>
+<script>
+    const insert = document.getElementById("insert")
+    window.addEventListener("keydown",(e)=>{
+        insert.innerHTML=`
+        <div>
+        <table>
+            <tr>
+                <th>Key</th>
+                <th>KeyCode</th>
+                <th>Code</th>
+            </tr>
+            <tr>
+                <td>${e.key === " "? 'Space': e.key}</td>
+                <td>${e.keyCode}</td>
+                <td>${e.code}</td>
+            </tr>
+        </div>
+
+        `
+       
+    })
+</script>
+</html>

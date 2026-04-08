@@ -1,0 +1,78 @@
+<!--node list practice-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM practice</title>
+</head>
+<body style="background-color: black;color: beige;">
+    <ul class="language">
+        <li>JavaScript</li>
+    </ul>
+</body>
+<script>
+    //to create an element
+    const div = document.createElement("div");
+    console.log(div)
+    //in div element to create a class
+    div.className = "main";
+    //in div element to create a id
+    div.id = Math.round(Math.random() *10 +1)
+    ////in div element to set a attribute
+    div.setAttribute("title","title generated")
+    //we can add in style
+    div.style.backgroundColor="green";
+    div.style.padding = "12px";
+    //we can add text
+    //div.innerText = "Chai aur code" => we can write this also directly
+    const addText = document.createTextNode("Chaii aur code");
+    //we have to add chaild to parent
+    div.appendChild(addText)
+
+    //total div child should add to parent body
+    document.body.appendChild(div)
+
+    //to add multiple in one element is
+    function addLanguage(langName){
+        const li = document.createElement('li')
+        li.innerHTML = langName
+        document.querySelector('.language').appendChild(li)
+
+    }
+    addLanguage("python")
+    addLanguage("java")
+
+    //in optimized we have to add in this type of functions
+    //always use this approach
+    function addOptiLang(langName){
+        const li = document.createElement('li')
+        const addText = document.createTextNode(langName)
+        li.appendChild(addText)
+        document.querySelector('.language').appendChild(li)
+
+    }
+    addOptiLang('ruby')
+    addOptiLang('golang')
+
+    // how to edit the values in elements
+    //edit
+    const secondLang = document.querySelector("li:nth-child(2)")
+    //console.log(secondLang)
+    //secondLang.innerHTML = "Mojo" => it replaces the just text
+    //to replace total li item both ways we can use
+    const newLi = document.createElement('li')
+    newLi.textContent = "Mogo"
+    //here we use replace with replaceWith
+    secondLang.replaceWith(newLi)
+
+    //edit we approach this way also but not reccomend
+    const firstLang = document.querySelector('li:first-child')
+    firstLang.outerHTML = '<li>TypeScript</li>'
+
+    //remove
+    const lastLang = document.querySelector('li:last-child')
+    lastLang.remove()
+
+</script>
+</html>

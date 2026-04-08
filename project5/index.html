@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: black; color: aliceblue;">
+    <h1>Hi Jagadeep</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+<script>
+    //generate random colors
+
+    const randomColor = function(){
+        const hex = '0123456789ABCDEF';
+        let color = "#";
+        for (let i = 0; i < 6; i++) {
+            color += hex[Math.floor(Math.random() * 16)]
+             
+        }
+        return color
+    }
+    let IntervalId;
+    const startChanging = function(){
+        //IntervalId = setInterval(changeColor,2000) 
+        if(!IntervalId){    // => we use this because when the null is assigned we use this oreslse the code will not get problem but ther will be a bud 
+            //so better way to write the code like this
+            IntervalId = setInterval(changeColor,2000)
+        }
+        function changeColor(){
+            document.body.style.backgroundColor = randomColor();
+        }
+    };
+    const stopChanging = function(){
+        clearInterval(IntervalId)
+        IntervalId = null;
+    }
+    document.getElementById("start").addEventListener("click",startChanging);
+
+    document.getElementById("stop").addEventListener("click",stopChanging);
+
+
+</script>
+
+</html>

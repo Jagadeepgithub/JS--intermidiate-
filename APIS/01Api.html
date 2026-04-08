@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Document</title>
+</head>
+<body style="background-color: #212121; color: aliceblue;">
+    1       OPENED open() has been called.</br>
+    2       Headers_Recived   send() has been called, and headers and status are aavailable.</br>
+    3       Loading Downloading; responseText holds paartial data.</br>
+    4       Done the operation is complete</br>
+</body>
+<script>
+    const requestUrl = 'https://api.github.com/users/hiteshchoudhary'
+    //we will use http reqquest methods as 
+    //to create fresh object we use new
+    const xhr = new XMLHttpRequest()
+    //methods get, post, put, delete
+    xhr.open('GET',requestUrl) //=> to contiusly track it will not give it gives only 1
+    //console.log(xhr.readyState)
+    xhr.onreadystatechange=function(){
+        console.log(xhr.readyState)
+        //to detect state
+        //we have to use this compulsory beacuse we are calling in an current context
+        if(xhr.readyState === 4){
+            // we are getting data in string so we got undefined
+            //we use JSON
+            console.log(this.responseText)
+            //if we want only particulars
+            const data = JSON.parse(this.responseText)
+            console.log(data.followers) 
+        }
+
+    }
+    xhr.send()
+
+</script>
+</html>

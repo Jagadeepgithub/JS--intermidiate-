@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: black;;">
+    <ul id="images">
+            <li><img width="200px" id="owl" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSM140afdtBfntoAFpCSuuJW_3yOXGfsROCflNVugowlyQoQHLqyz6C46KBNozdpNYHxr3dkRIaXKdo7SdL5La4BnT4S9TIzcrzBaLI0w&s=10"/></li>
+            <li ><img width="200px" id="pengwin" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrEilm311fNJO_QotjhwgUZmT6oB37xYoYh9ogGU8oczW7zTTzLO2CfjF7j9l0zv1E2sE0R26k3bpbGsmjx5jUByRPw62CskSfB6iNmQc&s=10"/></li>
+            <li ><img width="200px" id="peacock" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7idI0xRJPwX7RwcEem24RUpKdop0gT5DpMtD-yuYnv1hIDM0CANMME7EfqZY2s4iueOu1Lqs-T8s3FAHP1ZIJQ3gToQLJndjvmfPjng&s=10"/></li>
+            <li ><a id="google" style ="color: antiquewhite;" href="https://www.google.com">Google</a></li>
+    </ul>
+</body>
+<script>
+    //this also a old method of use but it has some problems
+    /*document.getElementById("owl").onclick = function(){
+        alert("owl is clicked")
+    }*/
+    document.querySelector("#peacock").addEventListener("click",function(e){
+        console.log(e)
+
+        alert("Peacock")
+    })
+    //we can uuse type, timestam,preventDefault(),target, toElement,srcElement, currentTarget
+    //clientX,xlientY,screeX,screenY
+    document.getElementById("images").addEventListener("click",function(e){
+        console.log("UL is clicked")
+    },false) //true => it gives top to bottom; false => bottom to false
+    document.querySelector("#owl").addEventListener("click",function(e){
+        e.stopPropagation() //it stops propogation here
+        console.log("owl")
+        
+    },false) //true
+    document.querySelector("#images").addEventListener("click",function(e){
+        //e.target.parentNode we will use who is the parent of this
+        console.log(e.target.parentNode)
+        const removeItem = e.target.parentNode
+        //removeItem.remove() //it removes the item
+        removeItem.parentNode.removeChild(removeItem)//we can use two items this also removes the item
+    }) // or 
+
+    /*document.querySelector("#images").addEventListener("clcik",function(){
+        console.log(e.target.tagName) => gives the name which selects
+        if(e.target.tagName === "IMG"){
+            console.log(e.target.tagName)
+            let removeIt = e.target.parentNode
+            removeIt.remove()    
+        }
+    })     */
+
+    //prevent default it will not proceed to front
+    document.getElementById("google").addEventListener("click",function(e){
+        e.preventDefault()
+    })
+</script>
+</html>
